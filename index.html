@@ -165,6 +165,8 @@ header{justify-content:center;text-align:center;padding:26px 14px 8px}header h1{
 .hint{bottom:118px;padding:0 16px;font-size:12px}
 .bar{gap:8px;padding:10px 10px 18px}.bar button{padding:10px 14px;font-size:14px}
 }
+html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none;touch-action:none}html.lock #wel{touch-action:pan-y}
+#wel{height:100vh;height:100dvh;overscroll-behavior:contain}
 </style></head><body>
 <header><h1>Colección Matrimonio<small>Paula &amp; Benjamín · 76 cartas</small></h1>
 <div class="ctl"><button id="home" type="button" class="homeb">← Menú inicial</button><input id="q" type="search" maxlength="60" placeholder="Buscar invitado" aria-label="Buscar invitado"><div class="seg" role="group" aria-label="Vista"><button id="vg" type="button" aria-pressed="true">Cuadrícula</button><button id="vl" type="button" aria-pressed="false">Lista</button></div><select id="ty" aria-label="Filtrar por tipo"><option value="">Todos los tipos</option></select></div></header>
@@ -579,5 +581,6 @@ zoom.addEventListener('click',e=>{if(e.target===zoom||e.target.classList.contain
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===zoom)zoom.dataset.fs=1;else if(zoom.dataset.fs){delete zoom.dataset.fs;closeZoom()}});
 addEventListener('keydown',e=>{if(zoom.classList.contains('on')){if(e.key==='Escape'){closeZoom()}e.stopImmediatePropagation()}},true);
 if(matchMedia('(hover:none)').matches)$('hint').textContent='Arrastra la carta para ver el brillo · tócala para verla en grande';
+const lockSync=()=>document.documentElement.classList.toggle('lock',!wel.classList.contains('off'));new MutationObserver(lockSync).observe(wel,{attributes:true,attributeFilter:['class']});lockSync();
 }
 </script></body></html>
