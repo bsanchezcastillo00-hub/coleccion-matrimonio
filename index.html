@@ -164,8 +164,13 @@ header{justify-content:center;text-align:center;padding:26px 14px 8px}header h1{
 .hint{bottom:118px;padding:0 16px;font-size:12px}
 .bar{gap:8px;padding:10px 10px 18px}.bar button{padding:10px 14px;font-size:14px}
 }
-html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none;touch-action:none}html.lock #wel{touch-action:pan-y}
+html.lock main{display:none}html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none;touch-action:none}html.lock #wel{touch-action:pan-y}
 #wel{height:100vh;height:100dvh;overscroll-behavior:contain}
+html.lite #ov,html.lite #endc,html.lite [style*=backdrop]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite #ov{background:radial-gradient(circle at 50% 45%,#2a3a30e6,#04100af5 70%)}
+html.lite .pk{filter:none}html.lite .pk-line{filter:none}html.lite .pk-foil{animation:none;opacity:.5}
+html.lite #imm .bgl{display:none}
+html.lite #tip .bub{filter:none}
 </style></head><body>
 <header><h1>Colección Matrimonio<small>Paula &amp; Benjamín · 76 cartas</small></h1>
 <div class="ctl"><button id="home" type="button" class="homeb">← Menú inicial</button><input id="q" type="search" maxlength="60" placeholder="Buscar invitado" aria-label="Buscar invitado"><div class="seg" role="group" aria-label="Vista"><button id="vg" type="button" aria-pressed="true">Cuadrícula</button><button id="vl" type="button" aria-pressed="false">Lista</button></div><select id="ty" aria-label="Filtrar por tipo"><option value="">Todos los tipos</option></select></div></header>
@@ -199,6 +204,7 @@ html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none;to
 {
 const D=[{"n": "000", "name": "Los Novios ✦ Dúo Legendario", "t": "Dragón", "r": "Secreta ★★★", "m": "Paula Arteaga y Benjamín Sánchez"}, {"n": "001", "name": "Mario Arteaga", "t": "Acero", "r": "Holo ✧", "m": "Mario Arteaga"}, {"n": "002", "name": "Valeria y Antonio ✦ Dúo", "t": "Fuego", "r": "Dúo Holo ✧✧", "m": "Valeria Ampuero y Antonio Droguett"}, {"n": "003", "name": "Ignacio Droguett", "t": "Fuego", "r": "Holo ✧", "m": "Ignacio Droguett"}, {"n": "004", "name": "Joaquín Droguett", "t": "Tierra", "r": "Holo ✧", "m": "Joaquín Droguett"}, {"n": "005", "name": "Patricia Navia", "t": "Planta", "r": "Holo ✧", "m": "Patricia Navia"}, {"n": "006", "name": "Weli Inés", "t": "Hada", "r": "Holo ✧", "m": "Inés Díaz"}, {"n": "007", "name": "Carlos y Bella ✦ Dúo", "t": "Volador", "r": "Dúo Holo ✧✧", "m": "Carlos Sani y Magaly Fernández Bella"}, {"n": "008", "name": "Juana Droguett", "t": "Hada", "r": "Holo ✧", "m": "Juana Droguett"}, {"n": "009", "name": "Monserrat y Florencia ✦ Dúo", "t": "Psíquico", "r": "Dúo Holo ✧✧", "m": "Monserrat Brigmann y Florencia Alarcón"}, {"n": "010", "name": "Constanza y Hugo ✦ Dúo", "t": "Eléctrico", "r": "Dúo Holo ✧✧", "m": "Constanza Leiva y Hugo Cárdenas"}, {"n": "011", "name": "Fernanda Gaete", "t": "Planta", "r": "Holo ✧", "m": "Fernanda Gaete"}, {"n": "012", "name": "Antonia y Renato ✦ Dúo", "t": "Normal", "r": "Dúo Holo ✧✧", "m": "Antonia Reyes y Renato Gaete"}, {"n": "013", "name": "Vincko Fabres", "t": "Lucha", "r": "Holo ✧", "m": "Vincko Fabres"}, {"n": "014", "name": "Daniel Hevia", "t": "Lucha", "r": "Holo ✧", "m": "Daniel Hevia"}, {"n": "015", "name": "Valentina y Alejandra ✦ Dúo", "t": "Hada", "r": "Dúo Holo ✧✧", "m": "Valentina León y Alejandra Toro"}, {"n": "016", "name": "Martín Rivera", "t": "Acero", "r": "Holo ✧", "m": "Martín Rivera"}, {"n": "017", "name": "DJ Quina y Alonso ✦ Dúo", "t": "Eléctrico", "r": "Dúo Holo ✧✧", "m": "Nicolás Guzmán y Alonso"}, {"n": "018", "name": "Constanza y Roswill ✦ Dúo", "t": "Agua", "r": "Dúo Holo ✧✧", "m": "Constanza Díaz y Roswill Zaragoza"}, {"n": "019", "name": "Fernanda y Hernán ✦ Dúo", "t": "Roca", "r": "Dúo Holo ✧✧", "m": "Fernanda Aránguiz y Hernán Arriagada"}, {"n": "020", "name": "Daniel y Nayadet ✦ Dúo", "t": "Agua", "r": "Dúo Holo ✧✧", "m": "Daniel Zúñiga y Nayadet Bermúdez"}, {"n": "021", "name": "Cristian y Alejandra ✦ Dúo", "t": "Lucha", "r": "Dúo Holo ✧✧", "m": "Cristian González y Alejandra Elgueda"}, {"n": "022", "name": "Sofía y Mario ✦ Dúo", "t": "Agua", "r": "Dúo Holo ✧✧", "m": "Sofía Tobar y Mario Quappe"}, {"n": "023", "name": "Constanza Fuentes", "t": "Hada", "r": "Holo ✧", "m": "Constanza Fuentes"}, {"n": "024", "name": "Zadey y Geraldine ✦ Dúo", "t": "Lucha", "r": "Dúo Holo ✧✧", "m": "Zadey Sánchez y Geraldine Torres"}, {"n": "025", "name": "Claudia Castillo", "t": "Psíquico", "r": "Holo ✧", "m": "Claudia Castillo"}, {"n": "026", "name": "Carlos e Ignacia ✦ Dúo", "t": "Lucha", "r": "Dúo Holo ✧✧", "m": "Carlos Sánchez e Ignacia Peña"}, {"n": "027", "name": "Victoria Sánchez", "t": "Siniestro", "r": "Holo ✧", "m": "Victoria Sánchez"}, {"n": "028", "name": "Carlos Sánchez", "t": "Acero", "r": "Holo ✧", "m": "Carlos Sánchez"}, {"n": "029", "name": "Rosa y Carlos ✦ Dúo", "t": "Planta", "r": "Dúo Holo ✧✧", "m": "Rosa Inostroza y Carlos Ampuero"}, {"n": "030", "name": "Manuel Ampuero", "t": "Agua", "r": "Holo ✧", "m": "Manuel Ampuero"}, {"n": "031", "name": "Tía Carola y Tío Freddy ✦ Dúo", "t": "Fuego", "r": "Dúo Holo ✧✧", "m": "Carolina Sánchez y Freddy Mena"}, {"n": "032", "name": "Freddy Mena", "t": "Lucha", "r": "Holo ✧", "m": "Freddy Mena"}, {"n": "033", "name": "Bárbara y Marco ✦ Dúo", "t": "Eléctrico", "r": "Dúo Holo ✧✧", "m": "Bárbara Sánchez y Marco Alvarado"}, {"n": "034", "name": "Sophía Sánchez", "t": "Psíquico", "r": "Holo ✧", "m": "Sophía Sánchez"}, {"n": "035", "name": "Cote Velázquez", "t": "Planta", "r": "Holo ✧", "m": "José Miguel Velázquez"}, {"n": "036", "name": "Andrés y Hogna ✦ Dúo", "t": "Eléctrico", "r": "Dúo Holo ✧✧", "m": "Andrés Castex y Hogna Rocha"}, {"n": "037", "name": "Dolly y Walter ✦ Dúo", "t": "Lucha", "r": "Dúo Holo ✧✧", "m": "Dolly Hernández y Walter Corral"}, {"n": "038", "name": "Rodrigo y Tina ✦ Dúo", "t": "Psíquico", "r": "Dúo Holo ✧✧", "m": "Rodrigo Duque y Tina Beltrán"}, {"n": "039", "name": "Daniela Pino", "t": "Hada", "r": "Holo ✧", "m": "Daniela Pino"}, {"n": "040", "name": "Vico", "t": "Normal", "r": "Holo ✧", "m": "Victor Hugo Bolívar"}, {"n": "041", "name": "Daisy y Patricio ✦ Dúo", "t": "Eléctrico", "r": "Dúo Holo ✧✧", "m": "Daisy Corral y Patricio Gutiérrez"}, {"n": "042", "name": "Valeria Gutiérrez", "t": "Volador", "r": "Holo ✧", "m": "Valeria Gutiérrez"}, {"n": "043", "name": "Luis y Laura ✦ Dúo", "t": "Normal", "r": "Dúo Holo ✧✧", "m": "Luis Solís y Laura Humbolt"}, {"n": "044", "name": "Ángela y Hugo ✦ Dúo", "t": "Roca", "r": "Dúo Holo ✧✧", "m": "Ángela Zepeda y Hugo Lizana"}, {"n": "045", "name": "Ana María y Gabriel ✦ Dúo", "t": "Eléctrico", "r": "Dúo Holo ✧✧", "m": "Ana María Santacruz y Gabriel Chica"}, {"n": "046", "name": "Mariale Chica", "t": "Hada", "r": "Holo ✧", "m": "María Alejandra Chica"}, {"n": "047", "name": "María José Ynga", "t": "Acero", "r": "Holo ✧", "m": "María José Ynga"}, {"n": "048", "name": "Omar Castro", "t": "Tierra", "r": "Holo ✧", "m": "Omar Castro"}, {"n": "049", "name": "Valeria Ynga", "t": "Psíquico", "r": "Holo ✧", "m": "Valeria Ynga"}, {"n": "050", "name": "Tomás Valenzuela", "t": "Normal", "r": "Holo ✧", "m": "Tomás Valenzuela"}, {"n": "051", "name": "Lindsay Ynga", "t": "Volador", "r": "Holo ✧", "m": "Lindsay Ynga"}, {"n": "052", "name": "Camila Ynga", "t": "Planta", "r": "Holo ✧", "m": "Camila Ynga"}, {"n": "053", "name": "Elva Barahona", "t": "Hada", "r": "Holo ✧", "m": "Elva Barahona"}, {"n": "054", "name": "José Ynga", "t": "Lucha", "r": "Holo ✧", "m": "José Ynga"}, {"n": "055", "name": "Vladimir Flores", "t": "Psíquico", "r": "Holo ✧", "m": "Vladimir Flores"}, {"n": "056", "name": "Leyla Javer", "t": "Psíquico", "r": "Holo ✧", "m": "Leyla Javer"}, {"n": "057", "name": "Camblard", "t": "Hada", "r": "Holo ✧", "m": "Camblard Saint Jour"}, {"n": "058", "name": "Kiara y Scott ✦ Dúo", "t": "Fuego", "r": "Dúo Holo ✧✧", "m": "Kiara Freiberger y Scott Freiberger"}, {"n": "059", "name": "Júlia Couto", "t": "Fuego", "r": "Holo ✧", "m": "Júlia Couto"}, {"n": "060", "name": "Luca Macciantelli", "t": "Normal", "r": "Holo ✧", "m": "Luca Macciantelli"}, {"n": "061", "name": "Priscila Cruz", "t": "Psíquico", "r": "Holo ✧", "m": "Priscila Cruz"}, {"n": "062", "name": "Ashley Cayetano", "t": "Hada", "r": "Holo ✧", "m": "Ashley Cayetano"}, {"n": "063", "name": "Vania Cataldo", "t": "Agua", "r": "Holo ✧", "m": "Vania Cataldo"}, {"n": "064", "name": "Daniela Cuevas", "t": "Volador", "r": "Holo ✧", "m": "Daniela Cuevas"}, {"n": "065", "name": "Catalina Roa", "t": "Normal", "r": "Holo ✧", "m": "Catalina Roa"}, {"n": "066", "name": "Josefa Zepeda", "t": "Hada", "r": "Holo ✧", "m": "Josefa Zepeda"}, {"n": "067", "name": "Tomás Navarrete", "t": "Hielo", "r": "Holo ✧", "m": "Tomás Navarrete"}, {"n": "068", "name": "Bárbara Texeira", "t": "Eléctrico", "r": "Holo ✧", "m": "Bárbara Texeira"}, {"n": "069", "name": "Irene Sanhueza", "t": "Agua", "r": "Holo ✧", "m": "Irene Sanhueza"}, {"n": "070", "name": "Patricia y César ✦ Dúo", "t": "Volador", "r": "Dúo Holo ✧✧", "m": "Patricia Cantuarias y César Pino"}, {"n": "071", "name": "Bárbara Tapia", "t": "Eléctrico", "r": "Holo ✧", "m": "Bárbara Tapia"}, {"n": "072", "name": "Samuel Neachic", "t": "Psíquico", "r": "Holo ✧", "m": "Samuel Neachic"}, {"n": "073", "name": "Ignacio y Constanza ✦ Dúo", "t": "Acero", "r": "Dúo Holo ✧✧", "m": "Ignacio Jara y Constanza Hernández"}, {"n": "074", "name": "Andrea, Wedding Planner", "t": "Acero", "r": "Holo ✧", "m": "Andrea wedding planner"}, {"n": "075", "name": "Matías Ampuero", "t": "Acero", "r": "Holo ✧", "m": "Matías Ampuero"}];
 const $=i=>document.getElementById(i);
+const LITE=matchMedia('(hover:none)').matches||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;if(LITE)document.documentElement.classList.add('lite');
 const grid=$('grid'),tip=$('tip'),ov=$('ov'),tilt=$('tilt'),flip=$('flip'),front=document.querySelector('.front');
 const clean=s=>s.replace(/ ✦ Dúo Legendario| ✦ Dúo/,'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -208,7 +214,7 @@ let list=D;
 function draw(){
   const q=$('q').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),t=$('ty').value;
   list=D.filter(d=>(!t||d.t===t)&&(!q||(d.name+' '+d.n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q)));
-  grid.innerHTML=list.map((d,i)=>'<button class="cell" data-i="'+i+'" aria-label="'+esc(clean(d.name))+'"><img loading="lazy" src="c/'+d.n+'.webp" alt=""><span>'+d.n+' · '+esc(clean(d.name))+'</span><em class="li"><i class="no">N.° '+d.n+'</i><b>'+esc(clean(d.name))+'</b><i class="mem">'+esc(d.m)+'</i><i class="ty">'+esc(d.t)+'</i><i class="ra">'+esc(d.r)+'</i></em></button>').join('');
+  grid.innerHTML=list.map((d,i)=>'<button class="cell" data-i="'+i+'" aria-label="'+esc(clean(d.name))+'"><img loading="lazy" src="t/'+d.n+'.webp" decoding="async" alt=""><span>'+d.n+' · '+esc(clean(d.name))+'</span><em class="li"><i class="no">N.° '+d.n+'</i><b>'+esc(clean(d.name))+'</b><i class="mem">'+esc(d.m)+'</i><i class="ty">'+esc(d.t)+'</i><i class="ra">'+esc(d.r)+'</i></em></button>').join('');
   $('cnt').textContent=list.length===D.length?(matchMedia('(hover:none)').matches?'Toca una carta para abrirla.':'Pasa el mouse sobre una carta para verla de cerca y haz clic para abrirla.'):list.length+' de '+D.length+' cartas';
 }
 $('q').addEventListener('input',draw);$('ty').addEventListener('change',draw);draw();
@@ -229,7 +235,7 @@ if(hover){
   grid.addEventListener('pointermove',e=>{
     const c=e.target.closest('.cell');if(!c){tip.classList.remove('on');tipFor=-1;return}
     const i=+c.dataset.i;
-    if(i!==tipFor){tipFor=i;const d=list[i];tip.querySelector('img').src='c/'+d.n+'.webp';tip.querySelector('p').innerHTML=esc(clean(d.name))+'<i>N.° '+d.n+' · Tipo '+esc(d.t)+' · '+esc(d.r)+'</i>'}
+    if(i!==tipFor){tipFor=i;const d=list[i];tip.querySelector('img').src='t/'+d.n+'.webp';tip.querySelector('p').innerHTML=esc(clean(d.name))+'<i>N.° '+d.n+' · Tipo '+esc(d.t)+' · '+esc(d.r)+'</i>'}
     placeTip(e);tip.classList.add('on');
   });
   grid.addEventListener('pointerleave',()=>{tip.classList.remove('on');tipFor=-1});
@@ -241,7 +247,7 @@ grid.addEventListener('click',e=>{const c=e.target.closest('.cell');if(c)open(+c
 function setCap(){const d=list[cur];$('cap').innerHTML=esc(clean(d.name))+'<i>N.° '+d.n+'/075 · Tipo '+esc(d.t)+' · '+esc(d.r)+'</i>'}
 function open(i,noReveal){
   cur=i;tip.classList.remove('on');
-  const d=list[cur];$('fimg').src='c/'+d.n+'.webp';
+  const d=list[cur];$('fimg').src='z/'+d.n+'.webp';
   front.style.setProperty('--fo',d.n==='000'?.32:d.r.includes('Dúo')?.24:.16);
   setCap();ov.classList.add('on');document.body.style.overflow='hidden';
   try{history.replaceState(null,'','#carta-'+d.n)}catch(e){}
@@ -327,9 +333,13 @@ const imm=$('imm'),pic=imm.querySelector('.pic'),bgl=imm.querySelector('.bgl'),r
 const BLINK=['003','015','019','031','043','044','054'];const WIN={x:.0587,y:.108,w:.8825,h:.466},DUR=15000;
 let immRaf=0,immAnims=[],immOn=false;
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-const FS=`precision highp float;
+const FS=(LITE?'#define LITE\n':'')+`precision mediump float;
 uniform sampler2D uBg,uFg,uAux,uLid;uniform vec2 uRes,uPar;uniform vec4 uRect;uniform float uDpr,uT,uZoom,uBlink;uniform vec2 uTx;
-vec4 sh(sampler2D t,vec2 u){vec4 c=texture2D(t,u);vec4 n=texture2D(t,u+vec2(uTx.x,0.))+texture2D(t,u-vec2(uTx.x,0.))+texture2D(t,u+vec2(0.,uTx.y))+texture2D(t,u-vec2(0.,uTx.y));return clamp(c*1.6-n*.15,0.,1.);}
+vec4 sh(sampler2D t,vec2 u){vec4 c=texture2D(t,u);
+#ifdef LITE
+return c;
+#endif
+vec4 n=texture2D(t,u+vec2(uTx.x,0.))+texture2D(t,u-vec2(uTx.x,0.))+texture2D(t,u+vec2(0.,uTx.y))+texture2D(t,u-vec2(0.,uTx.y));return clamp(c*1.6-n*.15,0.,1.);}
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
 float fbm(vec2 p){return .5*n(p)+.25*n(p*2.03)+.125*n(p*4.01);}
@@ -400,12 +410,13 @@ function immersive(){
     ttl.animate([{opacity:0,transform:'translateY(30px)'},{opacity:0,transform:'translateY(30px)',offset:.3},{opacity:1,transform:'none',offset:.38},{opacity:1,transform:'none',offset:.72},{opacity:0,transform:'translateY(-10px)',offset:.78},{opacity:0}],{duration:D,fill:'forwards'})
   ];
   immAnims[0].onfinish=endImm;
-  const ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);cv.width=vw*dpr;cv.height=vh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-  glc.width=Math.round(vw*dpr);glc.height=Math.round(vh*dpr);
-  const P=Array.from({length:reduce?0:60},()=>({x:Math.random()*vw,y:vh+Math.random()*vh,r:1+Math.random()*2.5,s:.25+Math.random()*.8,w:Math.random()*6.28,h:Math.random()<.6?48:190}));
+  const ctx=cv.getContext('2d'),dpr=Math.min(LITE?1:2,devicePixelRatio||1);let gScale=Math.min(LITE?1.25:2,devicePixelRatio||1),fT=[],fLast=0;cv.width=vw*dpr;cv.height=vh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  glc.width=Math.round(vw*gScale);glc.height=Math.round(vh*gScale);
+  const P=Array.from({length:reduce?0:(LITE?22:60)},()=>({x:Math.random()*vw,y:vh+Math.random()*vh,r:1+Math.random()*2.5,s:.25+Math.random()*.8,w:Math.random()*6.28,h:Math.random()<.6?48:190}));
   const t0=performance.now();let nextBlink=1.2+Math.random()*1.5,bStart=-9,mx=0,my=0;
   imm.onpointermove=e=>{mx=e.clientX/vw*2-1;my=e.clientY/vh*2-1};
   const step=()=>{const t=performance.now(),s=(t-t0)/1000,k=(t-t0)/D;
+    if(fLast){fT.push(t-fLast);if(fT.length>=30){const av=fT.reduce((x,y)=>x+y)/fT.length;fT=[];if(av>28&&gScale>.6){gScale*=.75;glc.width=Math.round(vw*gScale);glc.height=Math.round(vh*gScale)}}}fLast=t;
     // GL layer: visible between .16 and .84
     const gv=glReady?(k<.155?0:k<.19?(k-.155)/.035:k<.82?1:k<.855?(.855-k)/.035:0):0;
     const bv=k<.14?k/.14:k<.86?1:Math.max(0,(1-k)/.14);bgl.style.opacity=bv;imm.style.backgroundColor='rgba(0,0,0,'+bv+')';
