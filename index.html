@@ -273,9 +273,14 @@ function reveal(){
     {transform:'translateY(-30px) scale(.82) rotateY(540deg) rotateZ(0)',offset:.72,easing:'cubic-bezier(.2,.7,.3,1)'},
     {transform:'translateY(0) scale(1) rotateY(1080deg)',offset:1}
   ],{duration:2300,easing:'ease-in'});
-  setTimeout(boom,1560);
+  clearTimeout(boomT);boomT=setTimeout(boom,1560);
   a.onfinish=()=>{animating=false;flip.style.transform=''};
 }
+let boomT=0;
+function skipReveal(){clearTimeout(boomT);flip.getAnimations().forEach(x=>x.cancel());flip.style.transform='';animating=false;
+  $('fx').innerHTML='';$('burst').getAnimations().forEach(x=>x.cancel());
+  if(typeof cs!=='undefined'&&cs>=0&&(STEPS[cs].el==='brp'||STEPS[cs].el==='nx'))cNext(250)}
+
 function boom(){
   const b=$('burst');b.animate([{opacity:0,transform:'scale(.3) rotate(0)'},{opacity:1,transform:'scale(1) rotate(20deg)',offset:.25},{opacity:0,transform:'scale(1.4) rotate(45deg)'}],{duration:1100,easing:'ease-out'});
   const fx=$('fx');fx.innerHTML='';
@@ -582,5 +587,7 @@ document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement=
 addEventListener('keydown',e=>{if(zoom.classList.contains('on')){if(e.key==='Escape'){closeZoom()}e.stopImmediatePropagation()}},true);
 if(matchMedia('(hover:none)').matches)$('hint').textContent='Arrastra la carta para ver el brillo · tócala para verla en grande';
 const lockSync=()=>document.documentElement.classList.toggle('lock',!wel.classList.contains('off'));new MutationObserver(lockSync).observe(wel,{attributes:true,attributeFilter:['class']});lockSync();
+stage.addEventListener('pointerdown',e=>{if(!animating||!pk.hidden||immOn||e.target.closest('button'))return;
+  e.stopImmediatePropagation();e.preventDefault();window.__zc=performance.now()+400;skipReveal()},true);
 }
 </script></body></html>
