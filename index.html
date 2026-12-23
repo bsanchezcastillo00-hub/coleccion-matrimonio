@@ -169,7 +169,7 @@ html.lock main{display:none}html.lock,html.lock body{overflow:hidden;height:100%
 html.lite #ov,html.lite #endc,html.lite [style*=backdrop]{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.lite #ov{background:radial-gradient(circle at 50% 45%,#2a3a30e6,#04100af5 70%)}
 html.lite .pk{filter:none}html.lite .pk-line{filter:none}html.lite .pk-foil{animation:none;opacity:.5}
-html.lite #imm .bgl{display:none}
+
 html.lite #tip .bub{filter:none}
 </style></head><body>
 <header><h1>Colección Matrimonio<small>Paula &amp; Benjamín · 76 cartas</small></h1>
@@ -333,13 +333,9 @@ const imm=$('imm'),pic=imm.querySelector('.pic'),bgl=imm.querySelector('.bgl'),r
 const BLINK=['003','015','019','031','043','044','054'];const WIN={x:.0587,y:.108,w:.8825,h:.466},DUR=15000;
 let immRaf=0,immAnims=[],immOn=false;
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-const FS=(LITE?'#define LITE\n':'')+`precision mediump float;
+const FS=`precision highp float;
 uniform sampler2D uBg,uFg,uAux,uLid;uniform vec2 uRes,uPar;uniform vec4 uRect;uniform float uDpr,uT,uZoom,uBlink;uniform vec2 uTx;
-vec4 sh(sampler2D t,vec2 u){vec4 c=texture2D(t,u);
-#ifdef LITE
-return c;
-#endif
-vec4 n=texture2D(t,u+vec2(uTx.x,0.))+texture2D(t,u-vec2(uTx.x,0.))+texture2D(t,u+vec2(0.,uTx.y))+texture2D(t,u-vec2(0.,uTx.y));return clamp(c*1.6-n*.15,0.,1.);}
+vec4 sh(sampler2D t,vec2 u){vec4 c=texture2D(t,u);vec4 n=texture2D(t,u+vec2(uTx.x,0.))+texture2D(t,u-vec2(uTx.x,0.))+texture2D(t,u+vec2(0.,uTx.y))+texture2D(t,u-vec2(0.,uTx.y));return clamp(c*1.6-n*.15,0.,1.);}
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
 float fbm(vec2 p){return .5*n(p)+.25*n(p*2.03)+.125*n(p*4.01);}
@@ -410,13 +406,13 @@ function immersive(){
     ttl.animate([{opacity:0,transform:'translateY(30px)'},{opacity:0,transform:'translateY(30px)',offset:.3},{opacity:1,transform:'none',offset:.38},{opacity:1,transform:'none',offset:.72},{opacity:0,transform:'translateY(-10px)',offset:.78},{opacity:0}],{duration:D,fill:'forwards'})
   ];
   immAnims[0].onfinish=endImm;
-  const ctx=cv.getContext('2d'),dpr=Math.min(LITE?1:2,devicePixelRatio||1);let gScale=Math.min(LITE?1.25:2,devicePixelRatio||1),fT=[],fLast=0;cv.width=vw*dpr;cv.height=vh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const ctx=cv.getContext('2d'),dpr=Math.min(LITE?1:2,devicePixelRatio||1);let gScale=Math.min(2,devicePixelRatio||1),gMin=Math.min(1,gScale),fN=0,fT=[],fLast=0;cv.width=vw*dpr;cv.height=vh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
   glc.width=Math.round(vw*gScale);glc.height=Math.round(vh*gScale);
   const P=Array.from({length:reduce?0:(LITE?22:60)},()=>({x:Math.random()*vw,y:vh+Math.random()*vh,r:1+Math.random()*2.5,s:.25+Math.random()*.8,w:Math.random()*6.28,h:Math.random()<.6?48:190}));
   const t0=performance.now();let nextBlink=1.2+Math.random()*1.5,bStart=-9,mx=0,my=0;
   imm.onpointermove=e=>{mx=e.clientX/vw*2-1;my=e.clientY/vh*2-1};
   const step=()=>{const t=performance.now(),s=(t-t0)/1000,k=(t-t0)/D;
-    if(fLast){fT.push(t-fLast);if(fT.length>=30){const av=fT.reduce((x,y)=>x+y)/fT.length;fT=[];if(av>28&&gScale>.6){gScale*=.75;glc.width=Math.round(vw*gScale);glc.height=Math.round(vh*gScale)}}}fLast=t;
+    if(fLast&&++fN>90&&k>.2&&k<.8){fT.push(t-fLast);if(fT.length>=45){const av=fT.reduce((x,y)=>x+y)/fT.length;fT=[];if(av>50&&gScale>gMin){gScale=Math.max(gMin,gScale*.8);glc.width=Math.round(vw*gScale);glc.height=Math.round(vh*gScale)}}}fLast=t;
     // GL layer: visible between .16 and .84
     const gv=glReady?(k<.155?0:k<.19?(k-.155)/.035:k<.82?1:k<.855?(.855-k)/.035:0):0;
     const bv=k<.14?k/.14:k<.86?1:Math.max(0,(1-k)/.14);bgl.style.opacity=bv;imm.style.backgroundColor='rgba(0,0,0,'+bv+')';
